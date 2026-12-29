@@ -9,7 +9,6 @@ import android.content.Intent;
 import android.webkit.WebViewClient;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewClientCompat;
-import androidx.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.util.Log;
 import org.json.JSONArray;
