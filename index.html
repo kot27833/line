@@ -72,6 +72,30 @@ button,.btn,.nav button,.mobile-dock button{-webkit-user-select:none;user-select
 @media(max-width:390px){.main{padding-left:12px;padding-right:12px}.topbar h1{font-size:20px}.hero{padding:19px 16px}.mobile-dock{left:6px;right:6px}}
 @media(prefers-reduced-motion:reduce){.boot-screen:before,.boot-screen:after,.boot-core,.boot-orbit,.boot-glow,.boot-progress span,.view.active{animation:none!important}}
 
+
+/* Mobile-first product framing */
+@media(max-width:900px){
+ .topbar{display:flex;align-items:center;min-height:60px;padding:8px 3px 13px}
+ .topbar .eyebrow{font-size:9px;letter-spacing:2px}
+ .topbar h1{font-size:23px;font-weight:760;letter-spacing:-.8px}
+ .topbar .mobile-menu{width:42px;height:42px;min-height:42px;display:inline-grid;place-items:center;padding:0;border-radius:14px;background:#17283d;border-color:#2a405a;color:#83eadc;font-size:18px}
+ .top-right .pill{display:none}
+ .top-right .avatar{width:36px;height:36px;border:1px solid #39516c;background:linear-gradient(145deg,#1d354b,#252b49);box-shadow:0 4px 16px #0005}
+ .hero{border-radius:25px;padding:23px 20px}
+ .hero h2{font-size:22px;letter-spacing:-.6px}
+ .hero p{font-size:13px;line-height:1.55}
+ .grid{gap:10px}
+ .metric{min-height:112px}
+ .panel{padding:16px}
+ .mobile-dock{left:8px;right:8px;bottom:calc(7px + env(safe-area-inset-bottom));border:1px solid #31445e;border-radius:22px;padding:7px;background:rgba(10,17,30,.97);box-shadow:0 12px 35px #0009,0 0 0 1px #ffffff08 inset}
+ .mobile-dock button{min-height:52px;font-size:10px;color:#a6b5cb}
+ .mobile-dock button.active{background:linear-gradient(145deg,#1b3449,#242d49);color:#85f0df;box-shadow:inset 0 0 0 1px #7ce9da28}
+ .mobile-dock button span{font-size:19px}
+ .sidebar{z-index:20;top:0;bottom:0;height:100dvh;border:1px solid #30435d;border-left:0;border-radius:0 22px 22px 0;background:rgba(9,15,27,.98);backdrop-filter:blur(24px)}
+ .sidebar.open:after{content:"";position:fixed;z-index:-1;inset:0;left:248px;background:#02050bcc}
+ .view.active{animation:screenIn .2s ease both}
+}
+
 </style>
 </head>
 <body class="is-loading">
@@ -93,7 +117,7 @@ button,.btn,.nav button,.mobile-dock button{-webkit-user-select:none;user-select
  <button data-view="benchmarks"><span class="ico">▥</span>Тесты и оценки</button>
  </nav></div>
  <div><div class="nav-label">СИСТЕМА</div><nav class="nav"><button data-view="agents"><span class="ico">◇</span>Агенты</button><button data-view="settings"><span class="ico">⚙</span>Настройки</button></nav></div>
- <div class="side-bottom"><div class="status-card"><div class="status-top"><span><i class="dot"></i>Демо-режим</span><span>v0.8 · APP</span></div><p>Интерфейс работает локально. Языковая модель пока не подключена.</p></div></div>
+ <div class="side-bottom"><div class="status-card"><div class="status-top"><span><i class="dot"></i>Демо-режим</span><span>v0.9 · APP</span></div><p>Интерфейс работает локально. Языковая модель пока не подключена.</p></div></div>
 </aside>
 <main class="main">
  <header class="topbar"><div style="display:flex;gap:12px;align-items:center"><button class="btn mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">PERSONAL AI WORKSPACE</div><h1 id="pageTitle">Обзор лаборатории</h1></div></div><div class="top-right"><span class="pill">● Локальный интерфейс</span><div class="avatar">A</div></div></header>
@@ -137,9 +161,9 @@ button,.btn,.nav button,.mobile-dock button{-webkit-user-select:none;user-select
  <section class="view" id="training"><div class="notice">Обучение пока не запускается из браузера. Для настоящего LoRA-обучения нужны проверенный датасет и вычислительная среда; интерфейс не будет показывать выдуманный прогресс.</div><div class="grid"><div class="metric"><div class="metric-label">Статус</div><div class="metric-value" style="font-size:20px">Ожидание</div><div class="metric-note">Нет активной задачи</div></div><div class="metric"><div class="metric-label">Последний запуск</div><div class="metric-value" style="font-size:20px">—</div><div class="metric-note">Запусков пока нет</div></div><div class="metric"><div class="metric-label">Train dataset</div><div class="metric-value">—</div><div class="metric-note">Требует подготовки</div></div><div class="metric"><div class="metric-label">Адаптер LoRA</div><div class="metric-value" style="font-size:20px">Нет</div><div class="metric-note">Модель не обучалась</div></div></div><div class="panel"><h3>План обучения</h3><div class="activity"><div class="activity-item"><span class="activity-icon">01</span><div><b>Собрать разнообразные проверенные данные</b><small>Не обучаться только на арифметических примерах</small></div></div><div class="activity-item"><span class="activity-icon">02</span><div><b>Оценить исходную модель</b><small>Сохранить baseline на отдельном benchmark</small></div></div><div class="activity-item"><span class="activity-icon">03</span><div><b>Запустить LoRA и сохранить checkpoint</b><small>Облачная GPU-сессия, если доступна бесплатно</small></div></div><div class="activity-item"><span class="activity-icon">04</span><div><b>Сравнить новое поколение с исходным</b><small>Не принимать адаптер при регрессии</small></div></div></div></div></section>
  <section class="view" id="benchmarks"><div class="notice">Результаты появятся после запуска реальной модели. Показатель 100% на текущих арифметических тестах прототипа не является оценкой интеллекта языковой модели.</div><div class="panel"><h3>Набор core_v1</h3><table class="table"><thead><tr><th>Категория</th><th>Задач</th><th>Результат</th><th>Статус</th></tr></thead><tbody><tr><td>Извлечение информации</td><td>6</td><td>—</td><td>Ожидание</td></tr><tr><td>Классификация</td><td>6</td><td>—</td><td>Ожидание</td></tr><tr><td>Следование инструкциям</td><td>4</td><td>—</td><td>Ожидание</td></tr><tr><td>Логика</td><td>4</td><td>—</td><td>Ожидание</td></tr></tbody></table><p class="hint">20 задач · фиксированные эталонные ответы · smoke-test, не научная оценка интеллекта.</p></div></section>
  <section class="view" id="agents"><div class="notice">Сейчас агенты реализованы как части программного прототипа. Это не три независимо работающие нейросети.</div><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="panel"><div class="agent-icon">✦</div><h3 style="margin-top:12px">Teacher</h3><p class="hint">Готовит эталонные ответы для контролируемых экспериментов.</p><span class="tag">Прототип</span></div><div class="panel"><div class="agent-icon">⌕</div><h3 style="margin-top:12px">Critic</h3><p class="hint">Сверяет ответы с эталоном и помогает отсеивать ошибки.</p><span class="tag">Прототип</span></div><div class="panel"><div class="agent-icon">◇</div><h3 style="margin-top:12px">Student</h3><p class="hint">Текущий ученик решает ограниченный набор задач алгоритмически.</p><span class="tag">Прототип</span></div></div></section>
- <section class="view" id="settings"><div class="panel"><h3>Настройки интерфейса</h3><div class="activity-item"><div><b>Хранение</b><small>Локально в браузере (localStorage)</small></div></div><div class="activity-item"><div><b>Язык</b><small>Русский</small></div></div><div class="activity-item"><div><b>Версия интерфейса</b><small>0.8 · Native-style PWA</small></div></div><div class="activity-item"><div><b>Backend / API</b><small>Не подключён</small></div></div><div class="section-head"><h3>Данные и приложение</h3></div><div class="form-row"><button class="btn primary" id="exportAll">Экспортировать данные</button><button class="btn" id="importAll">Импортировать данные</button><input id="importFile" type="file" accept="application/json,.json" hidden><button class="btn" id="installApp" hidden>Установить приложение</button></div><p class="hint">Экспорт создаёт JSON-файл с локальной памятью и историей чата. Импорт заменяет текущие локальные данные. После установки Neuro запускается в отдельном окне без адресной строки браузера. На Android можно добавить его на главный экран через меню браузера. Не вводи сюда пароли, токены GitHub или другие секреты.</p></div></section>
+ <section class="view" id="settings"><div class="panel"><h3>Настройки интерфейса</h3><div class="activity-item"><div><b>Хранение</b><small>Локально в браузере (localStorage)</small></div></div><div class="activity-item"><div><b>Язык</b><small>Русский</small></div></div><div class="activity-item"><div><b>Версия интерфейса</b><small>0.9 · App experience</small></div></div><div class="activity-item"><div><b>Backend / API</b><small>Не подключён</small></div></div><div class="section-head"><h3>Данные и приложение</h3></div><div class="form-row"><button class="btn primary" id="exportAll">Экспортировать данные</button><button class="btn" id="importAll">Импортировать данные</button><input id="importFile" type="file" accept="application/json,.json" hidden><button class="btn" id="installApp" hidden>Установить приложение</button></div><p class="hint">Экспорт создаёт JSON-файл с локальной памятью и историей чата. Импорт заменяет текущие локальные данные. После установки Neuro запускается в отдельном окне без адресной строки браузера. На Android можно добавить его на главный экран через меню браузера. Не вводи сюда пароли, токены GitHub или другие секреты.</p></div></section>
  <nav class="mobile-dock" aria-label="Основная навигация"><button class="active" data-view="overview"><span>◫</span>Обзор</button><button data-view="chat"><span>◉</span>Чат</button><button data-view="memory"><span>▤</span>Память</button><button data-view="settings"><span>⚙</span>Ещё</button></nav>
-<div class="footer">NEURO HOME AI LAB · интерфейс v0.8 · APP · обновлено 29.12.2026 · честный статус важнее красивых цифр</div>
+<div class="footer">NEURO HOME AI LAB · интерфейс v0.9 · APP · обновлено 30.12.2026 · честный статус важнее красивых цифр</div>
 </main></div>
 <script>
 const $=s=>document.querySelector(s), $=s=>[...document.querySelectorAll(s)];
@@ -161,6 +185,30 @@ $('#clearMemory').addEventListener('click',()=>{if(!memories.length)return;if(co
 function renderChat(){let box=$('#messages');box.innerHTML='';if(!chat.length){chat=[{role:'ai',text:'Привет! Я интерфейс Neuro. Пока моя языковая модель не подключена, но здесь уже можно проверить чат и локальную историю. 🧠'}]}chat.forEach(m=>{let el=document.createElement('div');el.className='msg '+m.role;let small=document.createElement('small');small.textContent=m.role==='ai'?'NEURO · ДЕМО':'ТЫ';el.append(small,document.createTextNode(m.text));box.append(el)});box.scrollTop=box.scrollHeight}
 $('#chatForm').addEventListener('submit',e=>{e.preventDefault();let val=$('#chatInput').value.trim();if(!val)return;chat.push({role:'user',text:val});chat.push({role:'ai',text:'Я пока работаю только как демонстрационный интерфейс и не подключён к языковой модели. Твоё сообщение сохранено в истории этого браузера. Когда подключим модель, здесь появятся настоящие ответы Neuro.'});save('chat',chat);$('#chatInput').value='';renderChat()});
 $('#clearChat').addEventListener('click',()=>{chat=[];save('chat',chat);renderChat()});
+
+function downloadJson(filename,data){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download=filename;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('#exportChat').addEventListener('click',()=>downloadJson('neuro-chat.json',{version:1,exported_at:new Date().toISOString(),chat}));
+$('#exportAll').addEventListener('click',()=>downloadJson('neuro-backup.json',{version:1,exported_at:new Date().toISOString(),memories,chat}));
+$('#importAll').addEventListener('click',()=>$('#importFile').click());
+$('#importFile').addEventListener('change',async event=>{
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(!data||!Array.isArray(data.memories)||!Array.isArray(data.chat))throw new Error('Файл не похож на резервную копию Neuro');
+  if(!confirm('Импорт заменит текущую память и историю чата. Продолжить?'))return;
+  memories=data.memories.filter(x=>x&&typeof x.title==='string'&&typeof x.text==='string');
+  chat=data.chat.filter(x=>x&&(x.role==='user'||x.role==='ai')&&typeof x.text==='string');
+  save('memories',memories);save('chat',chat);renderMemory();renderChat();
+  alert('Резервная копия Neuro восстановлена.');
+ }catch(error){alert('Не удалось импортировать файл: '+error.message)}
+ finally{event.target.value=''}
+});
+
 renderMemory();chat=load('chat',[]);renderChat();
 // PWA installation: the browser controls when an install prompt is available.
 let pendingInstallPrompt = null;
