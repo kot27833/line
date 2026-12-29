@@ -97,6 +97,53 @@ button,.btn,.nav button,.mobile-dock button{-webkit-user-select:none;user-select
  .view.active{animation:screenIn .2s ease both}
 }
 
+
+/* Neuro 1.1 — refined mobile application visual system */
+:root{--bg:#080d18;--panel:#111c2c;--line:#293a53;--muted:#91a3bd;--text:#f1f6ff;--cyan:#78e8d8;--blue:#8caaff;--purple:#b7a0ff}
+html{background:#080d18}
+body{background:radial-gradient(ellipse at 82% 0%,#263d6029 0,transparent 38%),radial-gradient(ellipse at 0% 60%,#1d5b5520 0,transparent 42%),#080d18}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#0008,transparent 78%)}
+.topbar{min-height:68px}
+.topbar .eyebrow{font-size:9px;letter-spacing:2.1px;color:#8ce9dc}
+.topbar h1{font-size:clamp(22px,3vw,30px);font-weight:780;letter-spacing:-.9px}
+.top-right .pill{border-color:#344967;background:#111e30;color:#b8c8df}
+.avatar{background:linear-gradient(145deg,#76e8d7,#8caaff 72%,#b7a0ff);color:#08121d;border:1px solid #d5fff333;box-shadow:0 5px 20px #6de3d52a}
+.hero{isolation:isolate;border-color:#38516d;background:radial-gradient(circle at 88% 18%,#78e8d82a,transparent 26%),radial-gradient(circle at 100% 100%,#a88cff20,transparent 38%),linear-gradient(130deg,#162d45 0%,#17223a 58%,#24203d 100%);box-shadow:0 18px 48px #0005,inset 0 1px #ffffff12}
+.hero:before{content:"N";position:absolute;right:26px;bottom:-48px;z-index:-1;font-size:210px;line-height:1;font-weight:900;letter-spacing:-18px;color:#ffffff06;transform:rotate(-9deg);pointer-events:none}
+.hero h2{font-size:clamp(22px,4vw,27px);letter-spacing:-.8px}
+.hero .eyebrow{color:#8ce9dc}
+.metric,.panel{border-color:#293b55;background:linear-gradient(150deg,#172438f5,#101827f7);box-shadow:0 12px 34px #0003,inset 0 1px #ffffff08}
+.metric{position:relative;overflow:hidden;transition:transform .18s ease,border-color .18s ease}
+.metric:after{content:"";position:absolute;width:74px;height:74px;right:-30px;bottom:-38px;border-radius:50%;background:#79e7d51a;filter:blur(15px)}
+.metric:active{transform:scale(.985)}
+.metric-icon{color:#8de9dc}
+.section-head h3,.panel h3{letter-spacing:-.25px}
+.btn{border-color:#344862;background:linear-gradient(145deg,#1d2d44,#172438);box-shadow:0 3px 12px #0002}
+.btn.primary{background:linear-gradient(110deg,#83eddb,#8eb2ff);color:#07141d;box-shadow:0 6px 20px #72e6d52b}
+.btn:focus-visible,.mobile-dock button:focus-visible,.nav button:focus-visible{outline:2px solid #8ce9dc;outline-offset:3px}
+.notice{border-color:#705b37;background:linear-gradient(120deg,#2c261b,#211e1a);box-shadow:inset 0 1px #ffffff09}
+.mobile-dock{border-color:#3a506c;background:rgba(10,17,30,.97);box-shadow:0 14px 40px #000a,0 1px #ffffff12 inset}
+.mobile-dock button{transition:background .18s ease,color .18s ease,transform .15s ease}
+.mobile-dock button.active{background:linear-gradient(145deg,#1c3a4b,#242e4b);color:#91f0e2;box-shadow:inset 0 0 0 1px #83eadc35,0 4px 14px #0003}
+.mobile-dock button span{filter:drop-shadow(0 2px 6px #7cebd533)}
+.chatbox,.chat-side{box-shadow:0 15px 40px #0004}
+.msg.ai{background:linear-gradient(145deg,#1b2c44,#172438);border-color:#344965}
+.msg.user{background:linear-gradient(120deg,#176e67,#1d5b70);box-shadow:0 5px 18px #0002}
+.composer textarea,.form-row input{border-color:#344761;background:#0b1422}
+.composer textarea:focus,.form-row input:focus{border-color:#72dfd2;box-shadow:0 0 0 3px #72dfd21a;outline:none}
+.boot-screen{background:radial-gradient(ellipse at 50% 40%,#203f60 0%,#111d32 42%,#080d18 82%)}
+.boot-core{box-shadow:0 0 48px #70e4d56b,0 12px 35px #0008}
+.footer{opacity:.72}
+@media(max-width:900px){
+ .topbar{background:linear-gradient(180deg,#0b1220f7 70%,#0b122000);border-bottom-color:#2d405b77}
+ .hero{margin-top:3px}
+ .grid{gap:11px}
+ .metric{min-height:116px}
+ .panel{padding:17px}
+ .mobile-dock{backdrop-filter:blur(28px) saturate(145%);-webkit-backdrop-filter:blur(28px) saturate(145%)}
+}
+@media(prefers-reduced-motion:reduce){.metric,.mobile-dock button{transition:none!important}}
+
 </style>
 </head>
 <body class="is-loading">
@@ -121,7 +168,7 @@ button,.btn,.nav button,.mobile-dock button{-webkit-user-select:none;user-select
  <div class="side-bottom"><div class="status-card"><div class="status-top"><span><i class="dot"></i>Демо-режим</span><span>v1.0 · APP</span></div><p>Интерфейс работает локально. Языковая модель пока не подключена.</p></div></div>
 </aside>
 <main class="main">
- <header class="topbar"><div style="display:flex;gap:12px;align-items:center"><button class="btn mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">NEURO · HOME AI LAB</div><h1 id="pageTitle">Обзор лаборатории</h1></div></div><div class="top-right"><span class="pill">● Локальный интерфейс</span><div class="avatar">A</div></div></header>
+ <header class="topbar"><div style="display:flex;gap:12px;align-items:center"><button class="btn mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">NEURO · HOME AI LAB</div><h1 id="pageTitle">Обзор лаборатории</h1></div></div><div class="top-right"><span class="pill">● Рабочее пространство</span><div class="avatar">N</div></div></header>
  <section class="view active" id="overview">
   <div class="hero"><div class="eyebrow">ТВОЯ ЛИЧНАЯ AI-ЛАБОРАТОРИЯ</div><h2>Привет. Это Neuro.</h2><p>Центр управления твоим ИИ: диалоги, память, эксперименты и развитие модели — в одном месте.</p><div class="hero-actions"><button class="btn primary" data-go="chat">Открыть чат&nbsp; ↗</button><button class="btn" data-go="training">Посмотреть обучение</button></div></div>
   <div class="grid">
@@ -163,9 +210,9 @@ button,.btn,.nav button,.mobile-dock button{-webkit-user-select:none;user-select
  <section class="view" id="training"><div class="notice">Обучение пока не запускается из браузера. Для настоящего LoRA-обучения нужны проверенный датасет и вычислительная среда; интерфейс не будет показывать выдуманный прогресс.</div><div class="grid"><div class="metric"><div class="metric-label">Статус</div><div class="metric-value" style="font-size:20px">Ожидание</div><div class="metric-note">Нет активной задачи</div></div><div class="metric"><div class="metric-label">Последний запуск</div><div class="metric-value" style="font-size:20px">—</div><div class="metric-note">Запусков пока нет</div></div><div class="metric"><div class="metric-label">Train dataset</div><div class="metric-value">—</div><div class="metric-note">Требует подготовки</div></div><div class="metric"><div class="metric-label">Адаптер LoRA</div><div class="metric-value" style="font-size:20px">Нет</div><div class="metric-note">Модель не обучалась</div></div></div><div class="panel"><h3>План обучения</h3><div class="activity"><div class="activity-item"><span class="activity-icon">01</span><div><b>Собрать разнообразные проверенные данные</b><small>Не обучаться только на арифметических примерах</small></div></div><div class="activity-item"><span class="activity-icon">02</span><div><b>Оценить исходную модель</b><small>Сохранить baseline на отдельном benchmark</small></div></div><div class="activity-item"><span class="activity-icon">03</span><div><b>Запустить LoRA и сохранить checkpoint</b><small>Облачная GPU-сессия, если доступна бесплатно</small></div></div><div class="activity-item"><span class="activity-icon">04</span><div><b>Сравнить новое поколение с исходным</b><small>Не принимать адаптер при регрессии</small></div></div></div></div></section>
  <section class="view" id="benchmarks"><div class="notice">Результаты появятся после запуска реальной модели. Показатель 100% на текущих арифметических тестах прототипа не является оценкой интеллекта языковой модели.</div><div class="panel"><h3>Набор core_v1</h3><table class="table"><thead><tr><th>Категория</th><th>Задач</th><th>Результат</th><th>Статус</th></tr></thead><tbody><tr><td>Извлечение информации</td><td>6</td><td>—</td><td>Ожидание</td></tr><tr><td>Классификация</td><td>6</td><td>—</td><td>Ожидание</td></tr><tr><td>Следование инструкциям</td><td>4</td><td>—</td><td>Ожидание</td></tr><tr><td>Логика</td><td>4</td><td>—</td><td>Ожидание</td></tr></tbody></table><p class="hint">20 задач · фиксированные эталонные ответы · smoke-test, не научная оценка интеллекта.</p></div></section>
  <section class="view" id="agents"><div class="notice">Сейчас агенты реализованы как части программного прототипа. Это не три независимо работающие нейросети.</div><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="panel"><div class="agent-icon">✦</div><h3 style="margin-top:12px">Teacher</h3><p class="hint">Готовит эталонные ответы для контролируемых экспериментов.</p><span class="tag">Прототип</span></div><div class="panel"><div class="agent-icon">⌕</div><h3 style="margin-top:12px">Critic</h3><p class="hint">Сверяет ответы с эталоном и помогает отсеивать ошибки.</p><span class="tag">Прототип</span></div><div class="panel"><div class="agent-icon">◇</div><h3 style="margin-top:12px">Student</h3><p class="hint">Текущий ученик решает ограниченный набор задач алгоритмически.</p><span class="tag">Прототип</span></div></div></section>
- <section class="view" id="settings"><div class="panel"><h3>Настройки интерфейса</h3><div class="activity-item"><div><b>Хранение</b><small>Локально в браузере (localStorage)</small></div></div><div class="activity-item"><div><b>Язык</b><small>Русский</small></div></div><div class="activity-item"><div><b>Версия интерфейса</b><small>1.0 · App experience</small></div></div><div class="activity-item"><div><b>Backend / API</b><small>Не подключён</small></div></div><div class="section-head"><h3>Данные и приложение</h3></div><div class="form-row"><button class="btn primary" id="exportAll">Экспортировать данные</button><button class="btn" id="importAll">Импортировать данные</button><input id="importFile" type="file" accept="application/json,.json" hidden><button class="btn" id="installApp" hidden>Установить приложение</button></div><p class="hint">Экспорт создаёт JSON-файл с локальной памятью и историей чата. Импорт заменяет текущие локальные данные. После установки Neuro запускается в отдельном окне без адресной строки браузера. На Android можно добавить его на главный экран через меню браузера. Не вводи сюда пароли, токены GitHub или другие секреты.</p></div></section>
+ <section class="view" id="settings"><div class="panel"><h3>Настройки интерфейса</h3><div class="activity-item"><div><b>Хранение</b><small>Локально в браузере (localStorage)</small></div></div><div class="activity-item"><div><b>Язык</b><small>Русский</small></div></div><div class="activity-item"><div><b>Версия интерфейса</b><small>1.1 · App experience</small></div></div><div class="activity-item"><div><b>Backend / API</b><small>Не подключён</small></div></div><div class="section-head"><h3>Данные и приложение</h3></div><div class="form-row"><button class="btn primary" id="exportAll">Экспортировать данные</button><button class="btn" id="importAll">Импортировать данные</button><input id="importFile" type="file" accept="application/json,.json" hidden><button class="btn" id="installApp" hidden>Установить приложение</button></div><p class="hint">Экспорт создаёт JSON-файл с локальной памятью и историей чата. Импорт заменяет текущие локальные данные. После установки Neuro запускается в отдельном окне без адресной строки браузера. На Android можно добавить его на главный экран через меню браузера. Не вводи сюда пароли, токены GitHub или другие секреты.</p></div></section>
  <nav class="mobile-dock" aria-label="Основная навигация"><button class="active" data-view="overview"><span>◫</span>Обзор</button><button data-view="chat"><span>◉</span>Чат</button><button data-view="memory"><span>▤</span>Память</button><button data-view="settings"><span>⚙</span>Ещё</button></nav>
-<div class="footer">NEURO HOME AI LAB · интерфейс v1.0 · APP · обновлено 30.12.2026 · честный статус важнее красивых цифр</div>
+<div class="footer">NEURO HOME AI LAB · приложение v1.1 · обновлено 30.12.2026 · честный статус важнее красивых цифр</div>
 </main></div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
