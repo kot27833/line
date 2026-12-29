@@ -22,3 +22,5 @@ CI debug signing is only suitable for the first test install.
 
 
 Current CI installs Android API 35 and Build Tools 35.0.0 explicitly before Gradle compilation.
+
+Build workflow now uses finite license acceptance input to avoid early pipe closure.
