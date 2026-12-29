@@ -10,7 +10,7 @@
 @media(max-width:900px){.app{grid-template-columns:1fr;min-height:100dvh}.sidebar{position:fixed;z-index:5;left:-270px;width:248px;transition:.22s;box-shadow:20px 0 50px #0008}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.main{padding:20px 16px calc(92px + env(safe-area-inset-bottom))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols,.chat-layout{grid-template-columns:1fr}.chat-side{display:none}.topbar{margin-bottom:20px}.hero{padding:21px}.mobile-dock{position:fixed;z-index:8;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:7px;border:1px solid #2a3b54;border-radius:18px;background:rgba(12,19,32,.94);backdrop-filter:blur(22px);box-shadow:0 12px 40px #0008}.mobile-dock button{border:0;background:transparent;color:#9eacc2;border-radius:12px;padding:8px 3px;display:grid;justify-items:center;gap:3px;font-size:10px}.mobile-dock button span{font-size:18px;line-height:1.2}.mobile-dock button.active{background:#1b2940;color:var(--cyan)}.sidebar{padding-top:calc(24px + env(safe-area-inset-top))}}
 @media(max-width:440px){.pill{display:none}.metric{padding:13px}.metric-value{font-size:23px}.hero h2{font-size:20px}.main{padding-left:12px;padding-right:12px}}
 
-/* Native-style app shell and launch screen */
+/* Native-style app shell */
 body{background:radial-gradient(ellipse at 50% -18%,#203b60 0,transparent 48%),linear-gradient(180deg,#0b1220 0%,#080d17 100%);background-attachment:fixed}
 .app{min-height:100dvh;isolation:isolate}
 .main{min-height:100dvh;padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(60px + env(safe-area-inset-bottom))}
@@ -23,25 +23,12 @@ body{background:radial-gradient(ellipse at 50% -18%,#203b60 0,transparent 48%),l
 .mobile-dock{padding:8px 8px calc(8px + env(safe-area-inset-bottom));bottom:0;left:0;right:0;border-radius:22px 22px 0 0;border:1px solid #263852;border-bottom:0;background:rgba(9,15,27,.94);box-shadow:0 -8px 32px #0005}
 .mobile-dock button{min-height:48px}
 .mobile-dock button.active{background:#1b2c43}
-#launchScreen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:30px;background:radial-gradient(ellipse at 50% 35%,#1d3858 0,transparent 48%),#090e19;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}
-#launchScreen.done{opacity:0;visibility:hidden;pointer-events:none}
-.launch-inner{width:min(310px,100%);display:flex;flex-direction:column;align-items:center;text-align:center}
-.launch-logo{width:78px;height:78px;border-radius:27px;display:grid;place-items:center;font-size:38px;font-weight:900;color:#07141d;background:linear-gradient(145deg,#69e0d0,#86a5ff 70%,#b59aff);box-shadow:0 12px 48px #69e0d044;animation:launchPulse 1.8s ease-in-out infinite}
-.launch-name{font-size:27px;font-weight:750;letter-spacing:.4px;margin-top:22px}
-.launch-caption{font-size:10px;letter-spacing:3px;color:#8fa4c2;margin-top:3px}
-.launch-status{font-size:12px;color:#aab9cf;margin-top:42px;min-height:20px}
-.launch-track{width:170px;height:3px;border-radius:10px;background:#24334a;overflow:hidden;margin-top:14px}
-.launch-track:after{content:"";display:block;width:38%;height:100%;border-radius:10px;background:linear-gradient(90deg,#69e0d0,#8aa7ff);animation:launchLoad 1.25s ease-in-out infinite}
-.app{opacity:0;transition:opacity .35s ease}.app.ready{opacity:1}
-@keyframes launchPulse{0%,100%{transform:scale(1);box-shadow:0 12px 48px #69e0d044}50%{transform:scale(1.045);box-shadow:0 16px 58px #69e0d066}}
-@keyframes launchLoad{0%{transform:translateX(-110%)}100%{transform:translateX(370%)}}
 @media(min-width:901px){.main{padding-top:28px}.topbar{position:relative;background:transparent;backdrop-filter:none}}
 @media(max-width:900px){.main{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(86px + env(safe-area-inset-bottom))}.topbar{margin-left:-2px;margin-right:-2px}.sidebar{padding-top:calc(24px + env(safe-area-inset-top))}.mobile-dock{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<div id="launchScreen" role="status" aria-live="polite"><div class="launch-inner"><div class="launch-logo">N</div><div class="launch-name">Neuro</div><div class="launch-caption">HOME AI LAB</div><div class="launch-status" id="launchStatus">Запускаем приложение…</div><div class="launch-track" aria-hidden="true"></div></div></div>
 <div class="app" id="appShell">
 <aside class="sidebar" id="sidebar">
  <div class="brand"><div class="logo">N</div><div><strong>Neuro</strong><small>Home AI Lab</small></div></div>
@@ -115,21 +102,6 @@ function renderChat(){let box=$('#messages');box.innerHTML='';if(!chat.length){c
 $('#chatForm').addEventListener('submit',e=>{e.preventDefault();let val=$('#chatInput').value.trim();if(!val)return;chat.push({role:'user',text:val});chat.push({role:'ai',text:'Я пока работаю только как демонстрационный интерфейс и не подключён к языковой модели. Твоё сообщение сохранено в истории этого браузера. Когда подключим модель, здесь появятся настоящие ответы Neuro.'});save('chat',chat);$('#chatInput').value='';renderChat()});
 $('#clearChat').addEventListener('click',()=>{chat=[];save('chat',chat);renderChat()});
 renderMemory();chat=load('chat',[]);renderChat();
-// Branded startup sequence: wait for the interface and local data to initialize.
-const launchStartedAt = Date.now();
-function finishLaunch(){
- const screen=document.getElementById('launchScreen');
- const shell=document.getElementById('appShell');
- const status=document.getElementById('launchStatus');
- if(!screen||screen.classList.contains('done'))return;
- if(status)status.textContent='Рабочее пространство готово';
- const delay=Math.max(0,650-(Date.now()-launchStartedAt));
- setTimeout(()=>{shell?.classList.add('ready');screen.classList.add('done');setTimeout(()=>screen.remove(),450)},delay);
-}
-// Safety fallback prevents a stuck splash if a browser extension interrupts startup.
-setTimeout(finishLaunch,4500);
-finishLaunch();
-
 // PWA installation: the browser controls when an install prompt is available.
 let pendingInstallPrompt = null;
 const installButton = $('#installApp');
