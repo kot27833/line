@@ -19,3 +19,6 @@ loaded into the local app. Native permissions, Java/Kotlin code, and platform
 components still require a newly signed APK. Before distributing updates to
 other people, configure a persistent private release-signing key; ephemeral
 CI debug signing is only suitable for the first test install.
+
+
+Current CI installs Android API 35 and Build Tools 35.0.0 explicitly before Gradle compilation.
