@@ -176,7 +176,7 @@ setTimeout(finishBoot,3500);
 
 const titles={overview:"Обзор лаборатории",chat:"Чат с Neuro",memory:"Память",training:"Обучение модели",benchmarks:"Тесты и оценки",agents:"Система агентов",settings:"Настройки"};
 function go(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.nav button,.mobile-dock button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));$('#pageTitle').textContent=titles[id]||"Neuro";$('#sidebar').classList.remove('open');}
-$$('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));$('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));$('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
 const launchView=new URLSearchParams(location.search).get('view');if(titles[launchView])go(launchView);
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('neuro_'+k))??d}catch{return d}},save=(k,v)=>localStorage.setItem('neuro_'+k,JSON.stringify(v));
 let memories=load('memories',[]),chat=load('chat',[]);
