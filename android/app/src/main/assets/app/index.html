@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#090d18"><meta name="description" content="Neuro — личная лаборатория искусственного интеллекта"><meta name="application-name" content="Neuro"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no"><link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon-192.png" type="image/png"><link rel="apple-touch-icon" href="./icon-192.png">
+<title>Neuro — Home AI Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111827;--panel2:#151f31;--line:#243047;--muted:#91a0b8;--text:#edf3ff;--cyan:#69e0d0;--blue:#8aa7ff;--purple:#b59aff;--green:#62d69b;--orange:#f5bd70;--danger:#ff8b9b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}html{height:100%;overscroll-behavior:none;touch-action:pan-y}body{margin:0;min-height:100vh;min-height:100dvh;overscroll-behavior:none;touch-action:pan-y;background:radial-gradient(ellipse at 70% -10%,#1a3150 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}.sidebar{border-right:1px solid var(--line);background:#0b1120d9;padding:24px 16px;display:flex;flex-direction:column;gap:26px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;padding:0 8px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#67e3d2,#7e9cff 70%,#b49aff);display:grid;place-items:center;color:#07121d;font-weight:900;font-size:19px;box-shadow:0 5px 25px #67e3d233}.brand strong{font-size:18px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.nav-label{font-size:10px;color:#71819d;letter-spacing:1.5px;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{background:transparent;border:0;text-align:left;padding:11px 12px;border-radius:10px;color:#9eacc2;display:flex;align-items:center;gap:12px;transition:.18s}.nav button:hover,.nav button.active{background:#1b2940;color:#f3f7ff}.nav button.active{box-shadow:inset 2px 0 var(--cyan)}.ico{width:20px;text-align:center;font-size:17px}.side-bottom{margin-top:auto}.status-card{padding:14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#142438,#101827)}.status-top{display:flex;justify-content:space-between;align-items:center;font-size:12px}.dot{width:7px;height:7px;background:var(--orange);border-radius:50%;display:inline-block;margin-right:6px;box-shadow:0 0 12px currentColor}.status-card p{color:var(--muted);font-size:12px;margin:9px 0 0}.main{min-width:0;padding:28px clamp(18px,4vw,54px) 60px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:12px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:1.8px;text-transform:uppercase;font-weight:700}.topbar h1{font-size:clamp(24px,3vw,34px);margin:5px 0 0;letter-spacing:-.8px}.top-right{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:#aab8ce;font-size:11px;background:#111a2a}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#253552;color:var(--cyan);font-weight:700}.view{display:none}.view.active{display:block}.hero{padding:26px;border:1px solid #2a4057;border-radius:20px;background:linear-gradient(115deg,#14283a,#172038 58%,#24203c);position:relative;overflow:hidden;margin-bottom:20px}.hero:after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:5%;top:-120px;background:#6be0d01c;filter:blur(8px)}.hero h2{font-size:23px;margin:8px 0 6px;position:relative;z-index:1}.hero p{color:#aab9cf;max-width:650px;margin:0 0 18px;position:relative;z-index:1}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}.btn{border:1px solid var(--line);background:#1b2940;padding:10px 15px;border-radius:10px;font-weight:650;font-size:13px}.btn.primary{background:var(--cyan);color:#07141b;border-color:transparent}.btn:hover{filter:brightness(1.12)}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}.metric,.panel{background:linear-gradient(160deg,#141e2e,#101725);border:1px solid var(--line);border-radius:15px}.metric{padding:17px}.metric-label{color:var(--muted);font-size:12px}.metric-value{font-size:27px;font-weight:750;margin:8px 0 2px;letter-spacing:-1px}.metric-note{font-size:11px;color:#8192ad}.metric-icon{float:right;color:var(--cyan);font-size:18px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px}.section-head h3{margin:0;font-size:16px}.section-head span{color:var(--muted);font-size:12px}.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.panel{padding:19px}.panel h3{font-size:14px;margin:0 0 16px}.progress-row{display:flex;justify-content:space-between;font-size:12px;color:#b6c3d7;margin:15px 0 7px}.track{height:7px;background:#253249;border-radius:9px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));border-radius:9px}.agent-list{display:grid;gap:13px}.agent{display:flex;align-items:center;gap:11px}.agent-icon{width:35px;height:35px;border-radius:11px;background:#203349;display:grid;place-items:center;color:var(--cyan)}.agent b{display:block;font-size:12px}.agent small{color:var(--muted);font-size:11px}.tag{margin-left:auto;font-size:10px;color:var(--orange);border:1px solid #725a37;padding:3px 7px;border-radius:99px}.tag.ready{color:var(--green);border-color:#2d684f}.activity{display:grid;gap:0}.activity-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #202c40}.activity-item:last-child{border:0}.activity-icon{color:var(--cyan)}.activity-item b{font-size:12px;display:block}.activity-item small{font-size:11px;color:var(--muted)}.chat-layout{display:grid;grid-template-columns:1fr 260px;gap:14px}.chatbox{height:min(62vh,600px);display:flex;flex-direction:column}.messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:3px 3px 16px}.msg{max-width:85%;padding:12px 14px;border-radius:13px;font-size:13px;white-space:pre-wrap}.msg.ai{background:#1a2940;border:1px solid #2a3d59;align-self:flex-start}.msg.user{background:#1b665f;color:#f1fffd;align-self:flex-end}.msg small{display:block;color:#9eacc2;font-size:10px;margin-bottom:5px}.composer{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:13px}.composer textarea{resize:none;flex:1;min-height:44px;max-height:120px;background:#0b1321;border:1px solid var(--line);border-radius:11px;padding:11px;color:var(--text);outline:none}.hint{font-size:11px;color:var(--muted);margin-top:10px}.memory-list,.experiment-list{display:grid;gap:10px}.memory-item,.experiment-item{padding:13px;background:#111b2b;border:1px solid var(--line);border-radius:11px}.memory-item b,.experiment-item b{font-size:13px}.memory-item p,.experiment-item p{margin:4px 0 0;color:var(--muted);font-size:11px}.empty{color:var(--muted);text-align:center;padding:35px 10px}.form-row{display:flex;gap:9px;flex-wrap:wrap}.form-row input{flex:1;min-width:160px;background:#0b1321;border:1px solid var(--line);border-radius:10px;padding:10px;color:var(--text)}.table{width:100%;border-collapse:collapse;font-size:12px}.table td,.table th{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:500}.notice{border:1px solid #6c5632;background:#2a2419;color:#e8c78f;border-radius:12px;padding:12px 14px;font-size:12px;margin-bottom:15px}.footer{color:#64738d;font-size:11px;text-align:center;margin-top:35px}.mobile-menu{display:none}.mobile-dock{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr;min-height:100dvh}.sidebar{position:fixed;z-index:5;left:-270px;width:248px;transition:.22s;box-shadow:20px 0 50px #0008}.sidebar.open{left:0}.mobile-menu{display:inline-flex}.main{padding:20px 16px calc(92px + env(safe-area-inset-bottom))}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cols,.chat-layout{grid-template-columns:1fr}.chat-side{display:none}.topbar{margin-bottom:20px}.hero{padding:21px}.mobile-dock{position:fixed;z-index:8;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:7px;border:1px solid #2a3b54;border-radius:18px;background:rgba(12,19,32,.94);backdrop-filter:blur(22px);box-shadow:0 12px 40px #0008}.mobile-dock button{border:0;background:transparent;color:#9eacc2;border-radius:12px;padding:8px 3px;display:grid;justify-items:center;gap:3px;font-size:10px}.mobile-dock button span{font-size:18px;line-height:1.2}.mobile-dock button.active{background:#1b2940;color:var(--cyan)}.sidebar{padding-top:calc(24px + env(safe-area-inset-top))}}
+@media(max-width:440px){.pill{display:none}.metric{padding:13px}.metric-value{font-size:23px}.hero h2{font-size:20px}.main{padding-left:12px;padding-right:12px}}
+
+/* Native-style app shell */
+body{background:radial-gradient(ellipse at 50% -18%,#203b60 0,transparent 48%),linear-gradient(180deg,#0b1220 0%,#080d17 100%);background-attachment:fixed}
+.app{min-height:100dvh;isolation:isolate}
+.main{min-height:100dvh;padding-top:calc(22px + env(safe-area-inset-top));padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+.topbar{position:sticky;top:0;z-index:4;padding:9px 0 15px;background:linear-gradient(180deg,#0b1220f5 75%,#0b122000);backdrop-filter:blur(16px)}
+.hero,.metric,.panel,.status-card{box-shadow:0 12px 34px #00000018}
+.hero{border-radius:24px;background:radial-gradient(circle at 88% 10%,#5edbc51c,transparent 34%),linear-gradient(135deg,#152c42,#172039 60%,#29213d)}
+.metric,.panel{border-radius:19px;background:linear-gradient(155deg,#172337ed,#101827f2)}
+.btn{border-radius:13px;min-height:42px;transition:transform .16s ease,filter .16s ease}
+.btn:active,.mobile-dock button:active{transform:scale(.97)}
+.mobile-dock{padding:8px 8px calc(8px + env(safe-area-inset-bottom));bottom:0;left:0;right:0;border-radius:22px 22px 0 0;border:1px solid #263852;border-bottom:0;background:rgba(9,15,27,.94);box-shadow:0 -8px 32px #0005}
+.mobile-dock button{min-height:48px}
+.mobile-dock button.active{background:#1b2c43}
+@media(min-width:901px){.main{padding-top:28px}.topbar{position:relative;background:transparent;backdrop-filter:none}}
+@media(max-width:900px){.main{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(86px + env(safe-area-inset-bottom))}.topbar{margin-left:-2px;margin-right:-2px}.sidebar{padding-top:calc(24px + env(safe-area-inset-top))}.mobile-dock{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Neuro v0.8 — app shell and animated startup */
+body.is-loading #appShell{opacity:.16;filter:blur(8px);transform:scale(.985);pointer-events:none}
+#appShell{transition:opacity .42s ease,filter .42s ease,transform .42s ease}
+.boot-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#1b3857 0%,#101a2d 38%,#080d17 78%);opacity:1;visibility:visible;transition:opacity .48s ease,visibility .48s ease}
+.boot-screen:before,.boot-screen:after{content:"";position:absolute;width:72vmax;height:72vmax;border:1px solid #78e5db12;border-radius:50%;animation:bootWave 5s ease-in-out infinite}
+.boot-screen:after{width:95vmax;height:95vmax;animation-delay:-2.5s;border-color:#91a9ff0d}
+.boot-glow{position:absolute;width:280px;height:280px;border-radius:50%;background:#61dfd51c;filter:blur(65px);animation:bootGlow 3s ease-in-out infinite}
+.boot-content{position:relative;z-index:1;display:flex;align-items:center;flex-direction:column;text-align:center;padding:30px}
+.boot-symbol{width:112px;height:112px;position:relative;display:grid;place-items:center;margin-bottom:25px}
+.boot-core{width:62px;height:62px;border-radius:22px;display:grid;place-items:center;color:#07141c;font-size:31px;font-weight:900;background:linear-gradient(145deg,#72f0d7,#7fa9ff 72%,#c09cff);box-shadow:0 0 42px #70e4d75c,0 12px 35px #0007;animation:bootFloat 2.4s ease-in-out infinite}
+.boot-orbit{position:absolute;inset:3px;border:1px solid #8ce9e044;border-radius:50%;transform:rotate(-25deg) scaleY(.55);animation:bootSpin 4s linear infinite}
+.orbit-two{inset:10px;border-color:#9bb2ff55;transform:rotate(55deg) scaleY(.55);animation-direction:reverse;animation-duration:5.5s}
+.boot-spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#8ff6e7;box-shadow:0 0 15px #8ff6e7}
+.spark-one{top:12px;right:13px}.spark-two{bottom:13px;left:11px;width:5px;height:5px;background:#b9a2ff}
+.boot-name{font-size:35px;font-weight:800;letter-spacing:1.5px;line-height:1.15;background:linear-gradient(100deg,#e9fffb,#9ee9e1 48%,#b5c5ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.boot-subtitle{margin-top:8px;color:#91a7c7;font-size:10px;font-weight:700;letter-spacing:3.2px}
+.boot-message{margin-top:42px;color:#e3edf9;font-size:13px;letter-spacing:.2px}
+.boot-progress{width:174px;height:3px;margin-top:16px;border-radius:9px;overflow:hidden;background:#ffffff17}
+.boot-progress span{display:block;width:42%;height:100%;border-radius:9px;background:linear-gradient(90deg,#67e3d2,#91aaff,#c0a0ff);animation:bootLoad 1.35s ease-in-out infinite}
+.boot-caption{margin-top:19px;color:#7185a3;font-size:10px;letter-spacing:.3px}
+.boot-screen.is-done{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes bootSpin{to{transform:rotate(335deg) scaleY(.55)}}
+@keyframes bootFloat{50%{transform:translateY(-5px) scale(1.035)}}
+@keyframes bootGlow{50%{transform:scale(1.2);opacity:.65}}
+@keyframes bootWave{50%{transform:scale(1.04);opacity:.45}}
+@keyframes bootLoad{0%{transform:translateX(-120%)}100%{transform:translateX(260%)}}
+.view.active{animation:screenIn .24s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+button,.btn,.nav button,.mobile-dock button{-webkit-user-select:none;user-select:none;touch-action:manipulation}
+@media(max-width:900px){
+ body{background:#080e19}.app{width:100%;overflow-x:clip}
+ .main{width:100%;max-width:760px;margin:0 auto;padding-left:15px;padding-right:15px}
+ .topbar{padding:10px 2px 14px;border-bottom:1px solid #26354b66}
+ .topbar h1{font-size:22px;letter-spacing:-.55px}.eyebrow{font-size:9px;letter-spacing:1.45px}
+ .avatar{width:32px;height:32px}.hero{padding:22px 19px;border-radius:22px}
+ .metric,.panel{border-radius:17px}
+ .mobile-dock{left:9px;right:9px;bottom:calc(8px + env(safe-area-inset-bottom));padding:7px;border:1px solid #344763;background:rgba(13,22,37,.96);border-radius:21px;box-shadow:0 10px 35px #0009,0 0 25px #5ddfd20a;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+ .mobile-dock button{min-height:51px;font-weight:600;letter-spacing:.1px}
+ .mobile-dock button span{font-size:19px}.mobile-dock button.active{background:linear-gradient(145deg,#1d354a,#202d48);color:#83eadc;box-shadow:inset 0 0 0 1px #6ddfd21c}
+ .chatbox{height:calc(100dvh - 220px);min-height:350px}
+ .composer{position:sticky;bottom:0;background:#111b2b;padding:10px 0 0}
+ .composer textarea,.form-row input{font-size:16px}.section-head{margin-top:23px}
+}
+@media(max-width:390px){.main{padding-left:12px;padding-right:12px}.topbar h1{font-size:20px}.hero{padding:19px 16px}.mobile-dock{left:6px;right:6px}}
+@media(prefers-reduced-motion:reduce){.boot-screen:before,.boot-screen:after,.boot-core,.boot-orbit,.boot-glow,.boot-progress span,.view.active{animation:none!important}}
+
+
+/* Mobile-first product framing */
+@media(max-width:900px){
+ .chat-side{display:block}
+ .topbar{display:flex;align-items:center;min-height:60px;padding:8px 3px 13px}
+ .topbar .eyebrow{font-size:9px;letter-spacing:2px}
+ .topbar h1{font-size:23px;font-weight:760;letter-spacing:-.8px}
+ .topbar .mobile-menu{width:42px;height:42px;min-height:42px;display:inline-grid;place-items:center;padding:0;border-radius:14px;background:#17283d;border-color:#2a405a;color:#83eadc;font-size:18px}
+ .top-right .pill{display:none}
+ .top-right .avatar{width:36px;height:36px;border:1px solid #39516c;background:linear-gradient(145deg,#1d354b,#252b49);box-shadow:0 4px 16px #0005}
+ .hero{border-radius:25px;padding:23px 20px}
+ .hero h2{font-size:22px;letter-spacing:-.6px}
+ .hero p{font-size:13px;line-height:1.55}
+ .grid{gap:10px}
+ .metric{min-height:112px}
+ .panel{padding:16px}
+ .mobile-dock{left:8px;right:8px;bottom:calc(7px + env(safe-area-inset-bottom));border:1px solid #31445e;border-radius:22px;padding:7px;background:rgba(10,17,30,.97);box-shadow:0 12px 35px #0009,0 0 0 1px #ffffff08 inset}
+ .mobile-dock button{min-height:52px;font-size:10px;color:#a6b5cb}
+ .mobile-dock button.active{background:linear-gradient(145deg,#1b3449,#242d49);color:#85f0df;box-shadow:inset 0 0 0 1px #7ce9da28}
+ .mobile-dock button span{font-size:19px}
+ .sidebar{z-index:20;top:0;bottom:0;height:100dvh;border:1px solid #30435d;border-left:0;border-radius:0 22px 22px 0;background:rgba(9,15,27,.98);backdrop-filter:blur(24px)}
+ .sidebar.open:after{content:"";position:fixed;z-index:-1;inset:0;left:248px;background:#02050bcc}
+ .view.active{animation:screenIn .2s ease both}
+}
+
+
+/* Neuro 1.1 — refined mobile application visual system */
+:root{--bg:#080d18;--panel:#111c2c;--line:#293a53;--muted:#91a3bd;--text:#f1f6ff;--cyan:#78e8d8;--blue:#8caaff;--purple:#b7a0ff}
+html{background:#080d18}
+body{background:radial-gradient(ellipse at 82% 0%,#263d6029 0,transparent 38%),radial-gradient(ellipse at 0% 60%,#1d5b5520 0,transparent 42%),#080d18}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff04 1px,transparent 1px),linear-gradient(90deg,#ffffff04 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#0008,transparent 78%)}
+.topbar{min-height:68px}
+.topbar .eyebrow{font-size:9px;letter-spacing:2.1px;color:#8ce9dc}
+.topbar h1{font-size:clamp(22px,3vw,30px);font-weight:780;letter-spacing:-.9px}
+.top-right .pill{border-color:#344967;background:#111e30;color:#b8c8df}
+.avatar{background:linear-gradient(145deg,#76e8d7,#8caaff 72%,#b7a0ff);color:#08121d;border:1px solid #d5fff333;box-shadow:0 5px 20px #6de3d52a}
+.hero{isolation:isolate;border-color:#38516d;background:radial-gradient(circle at 88% 18%,#78e8d82a,transparent 26%),radial-gradient(circle at 100% 100%,#a88cff20,transparent 38%),linear-gradient(130deg,#162d45 0%,#17223a 58%,#24203d 100%);box-shadow:0 18px 48px #0005,inset 0 1px #ffffff12}
+.hero:before{content:"N";position:absolute;right:26px;bottom:-48px;z-index:-1;font-size:210px;line-height:1;font-weight:900;letter-spacing:-18px;color:#ffffff06;transform:rotate(-9deg);pointer-events:none}
+.hero h2{font-size:clamp(22px,4vw,27px);letter-spacing:-.8px}
+.hero .eyebrow{color:#8ce9dc}
+.metric,.panel{border-color:#293b55;background:linear-gradient(150deg,#172438f5,#101827f7);box-shadow:0 12px 34px #0003,inset 0 1px #ffffff08}
+.metric{position:relative;overflow:hidden;transition:transform .18s ease,border-color .18s ease}
+.metric:after{content:"";position:absolute;width:74px;height:74px;right:-30px;bottom:-38px;border-radius:50%;background:#79e7d51a;filter:blur(15px)}
+.metric:active{transform:scale(.985)}
+.metric-icon{color:#8de9dc}
+.section-head h3,.panel h3{letter-spacing:-.25px}
+.btn{border-color:#344862;background:linear-gradient(145deg,#1d2d44,#172438);box-shadow:0 3px 12px #0002}
+.btn.primary{background:linear-gradient(110deg,#83eddb,#8eb2ff);color:#07141d;box-shadow:0 6px 20px #72e6d52b}
+.btn:focus-visible,.mobile-dock button:focus-visible,.nav button:focus-visible{outline:2px solid #8ce9dc;outline-offset:3px}
+.notice{border-color:#705b37;background:linear-gradient(120deg,#2c261b,#211e1a);box-shadow:inset 0 1px #ffffff09}
+.mobile-dock{border-color:#3a506c;background:rgba(10,17,30,.97);box-shadow:0 14px 40px #000a,0 1px #ffffff12 inset}
+.mobile-dock button{transition:background .18s ease,color .18s ease,transform .15s ease}
+.mobile-dock button.active{background:linear-gradient(145deg,#1c3a4b,#242e4b);color:#91f0e2;box-shadow:inset 0 0 0 1px #83eadc35,0 4px 14px #0003}
+.mobile-dock button span{filter:drop-shadow(0 2px 6px #7cebd533)}
+.chatbox,.chat-side{box-shadow:0 15px 40px #0004}
+.msg.ai{background:linear-gradient(145deg,#1b2c44,#172438);border-color:#344965}
+.msg.user{background:linear-gradient(120deg,#176e67,#1d5b70);box-shadow:0 5px 18px #0002}
+.composer textarea,.form-row input{border-color:#344761;background:#0b1422}
+.composer textarea:focus,.form-row input:focus{border-color:#72dfd2;box-shadow:0 0 0 3px #72dfd21a;outline:none}
+.boot-screen{background:radial-gradient(ellipse at 50% 40%,#203f60 0%,#111d32 42%,#080d18 82%)}
+.boot-core{box-shadow:0 0 48px #70e4d56b,0 12px 35px #0008}
+.footer{opacity:.72}
+@media(max-width:900px){
+ .topbar{background:linear-gradient(180deg,#0b1220f7 70%,#0b122000);border-bottom-color:#2d405b77}
+ .hero{margin-top:3px}
+ .grid{gap:11px}
+ .metric{min-height:116px}
+ .panel{padding:17px}
+ .mobile-dock{backdrop-filter:blur(28px) saturate(145%);-webkit-backdrop-filter:blur(28px) saturate(145%)}
+}
+@media(prefers-reduced-motion:reduce){.metric,.mobile-dock button{transition:none!important}}
+
+</style>
+</head>
+<body class="is-loading">
+<div class="boot-screen" id="bootScreen" role="status" aria-live="polite" aria-label="Загрузка Neuro">
+ <div class="boot-glow"></div><div class="boot-content">
+  <div class="boot-symbol"><div class="boot-orbit orbit-one"></div><div class="boot-orbit orbit-two"></div><div class="boot-core">N</div><span class="boot-spark spark-one"></span><span class="boot-spark spark-two"></span></div>
+  <div class="boot-name">Neuro</div><div class="boot-subtitle">HOME AI LAB</div>
+  <div class="boot-message">Подготавливаем пространство</div><div class="boot-progress"><span></span></div>
+  <div class="boot-caption">Личная лаборатория искусственного интеллекта</div>
+ </div></div>
+<div class="app" id="appShell">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">N</div><div><strong>Neuro</strong><small>Home AI Lab</small></div></div>
+ <div><div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div><nav class="nav">
+ <button class="active" data-view="overview"><span class="ico">◫</span>Обзор</button>
+ <button data-view="chat"><span class="ico">◉</span>Чат с ИИ</button>
+ <button data-view="memory"><span class="ico">▤</span>Память</button>
+ <button data-view="training"><span class="ico">⌁</span>Обучение</button>
+ <button data-view="benchmarks"><span class="ico">▥</span>Тесты и оценки</button>
+ </nav></div>
+ <div><div class="nav-label">СИСТЕМА</div><nav class="nav"><button data-view="agents"><span class="ico">◇</span>Агенты</button><button data-view="settings"><span class="ico">⚙</span>Настройки</button></nav></div>
+ <div class="side-bottom"><div class="status-card"><div class="status-top"><span><i class="dot"></i>Демо-режим</span><span>v1.0 · APP</span></div><p>Интерфейс работает локально. Языковая модель пока не подключена.</p></div></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div style="display:flex;gap:12px;align-items:center"><button class="btn mobile-menu" id="menuBtn">☰</button><div><div class="eyebrow">NEURO · HOME AI LAB</div><h1 id="pageTitle">Обзор лаборатории</h1></div></div><div class="top-right"><span class="pill">● Рабочее пространство</span><div class="avatar">N</div></div></header>
+ <section class="view active" id="overview">
+  <div class="hero"><div class="eyebrow">ТВОЯ ЛИЧНАЯ AI-ЛАБОРАТОРИЯ</div><h2>Привет. Это Neuro.</h2><p>Центр управления твоим ИИ: диалоги, память, эксперименты и развитие модели — в одном месте.</p><div class="hero-actions"><button class="btn primary" data-go="chat">Открыть чат&nbsp; ↗</button><button class="btn" data-go="training">Посмотреть обучение</button></div></div>
+  <div class="grid">
+   <div class="metric"><span class="metric-icon">◉</span><div class="metric-label">Модель</div><div class="metric-value" style="font-size:20px">Не подключена</div><div class="metric-note">Ожидает интеграции</div></div>
+   <div class="metric"><span class="metric-icon">▤</span><div class="metric-label">Записей в памяти</div><div class="metric-value" id="memoryCount">0</div><div class="metric-note">В этом браузере</div></div>
+   <div class="metric"><span class="metric-icon">⌁</span><div class="metric-label">Поколение модели</div><div class="metric-value">0</div><div class="metric-note">Обучение ещё не запускалось</div></div>
+   <div class="metric"><span class="metric-icon">▥</span><div class="metric-label">Benchmark</div><div class="metric-value">—</div><div class="metric-note">Ожидает запуска модели</div></div>
+  </div>
+  <div class="section-head"><h3>Состояние проекта</h3><span>На текущем этапе</span></div>
+  <div class="cols"><div class="panel"><h3>Этапы развития Neuro</h3>
+   <div class="progress-row"><span>Инфраструктура и тесты</span><b style="color:var(--green)">Готово</b></div><div class="track"><div class="bar" style="width:100%;background:var(--green)"></div></div>
+   <div class="progress-row"><span>Подготовка качественных данных</span><b style="color:var(--orange)">В процессе</b></div><div class="track"><div class="bar" style="width:28%"></div></div>
+   <div class="progress-row"><span>Подключение языковой модели</span><b>Далее</b></div><div class="track"><div class="bar" style="width:0%"></div></div>
+   <div class="progress-row"><span>Обучение и сравнение поколений</span><b>Позже</b></div><div class="track"><div class="bar" style="width:0%"></div></div>
+  </div><div class="panel"><h3>Команда агентов</h3><div class="agent-list">
+   <div class="agent"><div class="agent-icon">✦</div><div><b>Teacher</b><small>Подготовка эталонных ответов</small></div><span class="tag">Прототип</span></div>
+   <div class="agent"><div class="agent-icon">⌕</div><div><b>Critic</b><small>Проверка качества</small></div><span class="tag">Прототип</span></div>
+   <div class="agent"><div class="agent-icon">◇</div><div><b>Student</b><small>Текущий алгоритмический ученик</small></div><span class="tag">Прототип</span></div>
+  </div></div></div>
+  <div class="section-head"><h3>Последние события</h3><span>Локальная активность</span></div><div class="panel activity" id="activity"><div class="activity-item"><span class="activity-icon">✦</span><div><b>Рабочее пространство создано</b><small>Интерфейс Neuro готов к настройке</small></div></div><div class="activity-item"><span class="activity-icon">◇</span><div><b>Подключение модели ожидается</b><small>Пока чат работает в демонстрационном режиме</small></div></div></div>
+  <div class="section-head"><h3>Последние обновления Neuro</h3><span>30 декабря 2026</span></div>
+  <div class="panel activity" aria-label="Последние обновления проекта">
+   <div class="activity-item"><span class="activity-icon">✓</span><div><b>Исправлена работа интерфейса</b><small>Починены обработчики навигации и кнопок, добавлены экспорт чата, резервное копирование и восстановление данных.</small></div></div>
+   <div class="activity-item"><span class="activity-icon">✦</span><div><b>Обновлённый интерфейс приложения</b><small>Компактная мобильная оболочка, плавные переходы между разделами, улучшенная нижняя навигация и фирменный анимированный экран запуска.</small></div></div>
+   <div class="activity-item"><span class="activity-icon">✓</span><div><b>Контроль происхождения данных</b><small>Подготовка корпуса сверяет каждый prompt и ответ с отдельным журналом источников и лицензий.</small></div></div>
+   <div class="activity-item"><span class="activity-icon">▤</span><div><b>Карантин экспериментальных данных</b><small>Синтетические арифметические примеры больше не попадают в утверждённый обучающий корпус.</small></div></div>
+   <div class="activity-item"><span class="activity-icon">▤</span><div><b>Первый набор обучающих черновиков</b><small>32 оригинальные задачи на извлечение, классификацию, инструкции и логику. Перед обучением нужна ручная проверка и подтверждение лицензии.</small></div></div>
+   <div class="activity-item"><span class="activity-icon">▣</span><div><b>Режим приложения Android</b><small>Отдельное окно без адресной строки, нижняя навигация, системные безопасные отступы и собственные иконки 192/512 px.</small></div></div>
+   <div class="activity-item"><span class="activity-icon">↗</span><div><b>Быстрые ярлыки</b><small>Из меню иконки можно сразу открыть чат или локальную память Neuro.</small></div></div>
+   <div class="activity-item"><span class="activity-icon">⌁</span><div><b>Жесты как в приложении</b><small>Скрыты полосы прокрутки, отключено масштабирование страницы двумя пальцами; вертикальная прокрутка сохранена.</small></div></div>
+   <div class="activity-item"><span class="activity-icon">✦</span><div><b>Новый экран запуска</b><small>Фирменная заставка, плавное появление интерфейса и адаптация оболочки под экран телефона.</small></div></div>
+  </div>
+ </section>
+ <section class="view" id="chat">
+  <div class="notice">Демо-режим: здесь пока нет настоящей языковой модели. Сообщения сохраняются только в этом браузере; ответы ниже — демонстрационные, не ответы обученного Neuro.</div>
+  <div class="chat-layout"><div class="panel chatbox"><div class="messages" id="messages"><div class="msg ai"><small>NEURO · ДЕМО</small>Привет! Я интерфейс Neuro. Пока моя языковая модель не подключена, но здесь уже можно проверить чат и локальную историю. 🧠</div></div><form class="composer" id="chatForm"><textarea id="chatInput" placeholder="Напиши сообщение..." rows="1"></textarea><button class="btn primary" type="submit">Отправить ↗</button></form></div><div class="panel chat-side"><h3>Сессия</h3><p style="font-size:12px;color:var(--muted)">Текущий диалог хранится в localStorage этого браузера.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="exportChat">Экспорт чата</button><button class="btn" id="clearChat">Очистить диалог</button></div><div class="section-head"><h3>Подключение</h3></div><span class="tag">Модель не подключена</span></div></div>
+ </section>
+ <section class="view" id="memory"><div class="notice">Это локальная заметочная память интерфейса, а не память языковой модели. Данные не отправляются на сервер.</div><div class="panel"><h3>Добавить запись в память</h3><form id="memoryForm" class="form-row"><input id="memoryTitle" placeholder="Название записи" required><input id="memoryText" placeholder="Что Neuro должен помнить?" required><button class="btn primary">Сохранить</button></form><div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn" id="clearMemory">Очистить память</button></div></div><div class="section-head"><h3>Сохранённые записи</h3><span id="memorySub">0 записей</span></div><div class="memory-list" id="memoryList"><div class="empty">Память пока пуста. Добавь первую запись выше.</div></div></section>
+ <section class="view" id="training"><div class="notice">Обучение пока не запускается из браузера. Для настоящего LoRA-обучения нужны проверенный датасет и вычислительная среда; интерфейс не будет показывать выдуманный прогресс.</div><div class="grid"><div class="metric"><div class="metric-label">Статус</div><div class="metric-value" style="font-size:20px">Ожидание</div><div class="metric-note">Нет активной задачи</div></div><div class="metric"><div class="metric-label">Последний запуск</div><div class="metric-value" style="font-size:20px">—</div><div class="metric-note">Запусков пока нет</div></div><div class="metric"><div class="metric-label">Train dataset</div><div class="metric-value">—</div><div class="metric-note">Требует подготовки</div></div><div class="metric"><div class="metric-label">Адаптер LoRA</div><div class="metric-value" style="font-size:20px">Нет</div><div class="metric-note">Модель не обучалась</div></div></div><div class="panel"><h3>План обучения</h3><div class="activity"><div class="activity-item"><span class="activity-icon">01</span><div><b>Собрать разнообразные проверенные данные</b><small>Не обучаться только на арифметических примерах</small></div></div><div class="activity-item"><span class="activity-icon">02</span><div><b>Оценить исходную модель</b><small>Сохранить baseline на отдельном benchmark</small></div></div><div class="activity-item"><span class="activity-icon">03</span><div><b>Запустить LoRA и сохранить checkpoint</b><small>Облачная GPU-сессия, если доступна бесплатно</small></div></div><div class="activity-item"><span class="activity-icon">04</span><div><b>Сравнить новое поколение с исходным</b><small>Не принимать адаптер при регрессии</small></div></div></div></div></section>
+ <section class="view" id="benchmarks"><div class="notice">Результаты появятся после запуска реальной модели. Показатель 100% на текущих арифметических тестах прототипа не является оценкой интеллекта языковой модели.</div><div class="panel"><h3>Набор core_v1</h3><table class="table"><thead><tr><th>Категория</th><th>Задач</th><th>Результат</th><th>Статус</th></tr></thead><tbody><tr><td>Извлечение информации</td><td>6</td><td>—</td><td>Ожидание</td></tr><tr><td>Классификация</td><td>6</td><td>—</td><td>Ожидание</td></tr><tr><td>Следование инструкциям</td><td>4</td><td>—</td><td>Ожидание</td></tr><tr><td>Логика</td><td>4</td><td>—</td><td>Ожидание</td></tr></tbody></table><p class="hint">20 задач · фиксированные эталонные ответы · smoke-test, не научная оценка интеллекта.</p></div></section>
+ <section class="view" id="agents"><div class="notice">Сейчас агенты реализованы как части программного прототипа. Это не три независимо работающие нейросети.</div><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="panel"><div class="agent-icon">✦</div><h3 style="margin-top:12px">Teacher</h3><p class="hint">Готовит эталонные ответы для контролируемых экспериментов.</p><span class="tag">Прототип</span></div><div class="panel"><div class="agent-icon">⌕</div><h3 style="margin-top:12px">Critic</h3><p class="hint">Сверяет ответы с эталоном и помогает отсеивать ошибки.</p><span class="tag">Прототип</span></div><div class="panel"><div class="agent-icon">◇</div><h3 style="margin-top:12px">Student</h3><p class="hint">Текущий ученик решает ограниченный набор задач алгоритмически.</p><span class="tag">Прототип</span></div></div></section>
+ <section class="view" id="settings"><div class="panel"><h3>Настройки интерфейса</h3><div class="activity-item"><div><b>Хранение</b><small>Локально в браузере (localStorage)</small></div></div><div class="activity-item"><div><b>Язык</b><small>Русский</small></div></div><div class="activity-item"><div><b>Версия интерфейса</b><small>1.1 · App experience</small></div></div><div class="activity-item"><div><b>Backend / API</b><small>Не подключён</small></div></div><div class="section-head"><h3>Данные и приложение</h3></div><div class="form-row"><button class="btn primary" id="exportAll">Экспортировать данные</button><button class="btn" id="importAll">Импортировать данные</button><input id="importFile" type="file" accept="application/json,.json" hidden><button class="btn" id="installApp" hidden>Установить приложение</button></div><p class="hint">Экспорт создаёт JSON-файл с локальной памятью и историей чата. Импорт заменяет текущие локальные данные. После установки Neuro запускается в отдельном окне без адресной строки браузера. На Android можно добавить его на главный экран через меню браузера. Не вводи сюда пароли, токены GitHub или другие секреты.</p></div></section>
+ <nav class="mobile-dock" aria-label="Основная навигация"><button class="active" data-view="overview"><span>◫</span>Обзор</button><button data-view="chat"><span>◉</span>Чат</button><button data-view="memory"><span>▤</span>Память</button><button data-view="settings"><span>⚙</span>Ещё</button></nav>
+<div class="footer">NEURO HOME AI LAB · приложение v1.1 · обновлено 30.12.2026 · честный статус важнее красивых цифр</div>
+</main></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const bootScreen=$('#bootScreen');
+const finishBoot=()=>{if(!bootScreen||bootScreen.classList.contains('is-done'))return;bootScreen.classList.add('is-done');document.body.classList.remove('is-loading');setTimeout(()=>bootScreen.remove(),550)};
+const bootStarted=Date.now();
+window.addEventListener('load',()=>setTimeout(finishBoot,Math.max(250,850-(Date.now()-bootStarted))),{once:true});
+setTimeout(finishBoot,3500);
+
+const titles={overview:"Обзор лаборатории",chat:"Чат с Neuro",memory:"Память",training:"Обучение модели",benchmarks:"Тесты и оценки",agents:"Система агентов",settings:"Настройки"};
+function go(id){$$('.view').forEach(v=>v.classList.toggle('active',v.id===id));$$('.nav button,.mobile-dock button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));$('#pageTitle').textContent=titles[id]||"Neuro";$('#sidebar').classList.remove('open');}
+$$('[data-view]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.view)));$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));$('#menuBtn').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
+const launchView=new URLSearchParams(location.search).get('view');if(titles[launchView])go(launchView);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('neuro_'+k))??d}catch{return d}},save=(k,v)=>localStorage.setItem('neuro_'+k,JSON.stringify(v));
+let memories=load('memories',[]),chat=load('chat',[]);
+function renderMemory(){let list=$('#memoryList');$('#memoryCount').textContent=memories.length;$('#memorySub').textContent=memories.length+' записей';list.innerHTML='';if(!memories.length){list.innerHTML='<div class="empty">Память пока пуста. Добавь первую запись выше.</div>';return}memories.forEach((m,i)=>{let el=document.createElement('div');el.className='memory-item';let b=document.createElement('b'),p=document.createElement('p'),row=document.createElement('div'),del=document.createElement('button');b.textContent=m.title;p.textContent=m.text;row.style.display='flex';row.style.justifyContent='space-between';row.append(b);del.className='btn';del.textContent='Удалить';del.type='button';del.addEventListener('click',()=>{memories.splice(i,1);save('memories',memories);renderMemory()});row.append(del);el.append(row,p);list.append(el)})}
+$('#memoryForm').addEventListener('submit',e=>{e.preventDefault();memories.unshift({title:$('#memoryTitle').value.trim(),text:$('#memoryText').value.trim(),created_at:new Date().toISOString()});save('memories',memories);e.target.reset();renderMemory()});
+$('#clearMemory').addEventListener('click',()=>{if(!memories.length)return;if(confirm('Удалить все записи памяти из этого браузера?')){memories=[];save('memories',memories);renderMemory()}});
+function renderChat(){let box=$('#messages');box.innerHTML='';if(!chat.length){chat=[{role:'ai',text:'Привет! Я интерфейс Neuro. Пока моя языковая модель не подключена, но здесь уже можно проверить чат и локальную историю. 🧠'}]}chat.forEach(m=>{let el=document.createElement('div');el.className='msg '+m.role;let small=document.createElement('small');small.textContent=m.role==='ai'?'NEURO · ДЕМО':'ТЫ';el.append(small,document.createTextNode(m.text));box.append(el)});box.scrollTop=box.scrollHeight}
+$('#chatForm').addEventListener('submit',e=>{e.preventDefault();let val=$('#chatInput').value.trim();if(!val)return;chat.push({role:'user',text:val});chat.push({role:'ai',text:'Я пока работаю только как демонстрационный интерфейс и не подключён к языковой модели. Твоё сообщение сохранено в истории этого браузера. Когда подключим модель, здесь появятся настоящие ответы Neuro.'});save('chat',chat);$('#chatInput').value='';renderChat()});
+$('#clearChat').addEventListener('click',()=>{chat=[];save('chat',chat);renderChat()});
+
+function downloadJson(filename,data){
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download=filename;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$('#exportChat').addEventListener('click',()=>downloadJson('neuro-chat.json',{version:1,exported_at:new Date().toISOString(),chat}));
+$('#exportAll').addEventListener('click',()=>downloadJson('neuro-backup.json',{version:1,exported_at:new Date().toISOString(),memories,chat}));
+$('#importAll').addEventListener('click',()=>$('#importFile').click());
+$('#importFile').addEventListener('change',async event=>{
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(!data||!Array.isArray(data.memories)||!Array.isArray(data.chat))throw new Error('Файл не похож на резервную копию Neuro');
+  if(!confirm('Импорт заменит текущую память и историю чата. Продолжить?'))return;
+  memories=data.memories.filter(x=>x&&typeof x.title==='string'&&typeof x.text==='string');
+  chat=data.chat.filter(x=>x&&(x.role==='user'||x.role==='ai')&&typeof x.text==='string');
+  save('memories',memories);save('chat',chat);renderMemory();renderChat();
+  alert('Резервная копия Neuro восстановлена.');
+ }catch(error){alert('Не удалось импортировать файл: '+error.message)}
+ finally{event.target.value=''}
+});
+
+renderMemory();chat=load('chat',[]);renderChat();
+// PWA installation: the browser controls when an install prompt is available.
+let pendingInstallPrompt = null;
+const installButton = $('#installApp');
+window.addEventListener('beforeinstallprompt', event => {
+ event.preventDefault();
+ pendingInstallPrompt = event;
+ installButton.hidden = false;
+});
+installButton.addEventListener('click', async () => {
+ if (!pendingInstallPrompt) return;
+ pendingInstallPrompt.prompt();
+ const choice = await pendingInstallPrompt.userChoice;
+ if (choice && choice.outcome === 'accepted') {
+  installButton.textContent = 'Установка подтверждена';
+ }
+ pendingInstallPrompt = null;
+ installButton.hidden = true;
+});
+window.addEventListener('appinstalled', () => {
+ installButton.textContent = 'Приложение установлено';
+ installButton.hidden = false;
+});
+
+// Register offline shell support on browsers that provide service workers.
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load', () => {
+  navigator.serviceWorker.register('./sw.js')
+   .then(registration => registration.update())
+   .catch(error => console.warn('Neuro offline cache unavailable:', error));
+ });
+}
+</script>
+<script>
+/* Native Neuro extension point. Android may inject verified offline modules here. */
+window.NeuroModules = window.NeuroModules || {
+  registry: Object.create(null),
+  register: function(name, activate) {
+    if (typeof name !== 'string' || typeof activate !== 'function') return false;
+    this.registry[name] = activate;
+    try { activate({ app: window, document: document }); } catch (error) { console.error('Neuro module failed:', name, error); }
+    return true;
+  }
+};
+</script>
+</body></html>
